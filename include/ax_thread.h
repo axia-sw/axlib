@@ -1,4 +1,4 @@
-﻿/*
+/*
 
 
 	ax_thread - public domain
@@ -2583,7 +2583,11 @@ static void axth__setCurrentThreadName( axthread_t *pThread, const char *pszName
 	x.p = pszName;
 	prctl( PR_SET_NAME, x.l, 0, 0, 0 );
 #  endif
+#  if AXTHREAD_OS_LINUX
+	pthread_setname_np( (pThread == (axthread_t *)0) ? pthread_self() : pThread->thread, pszName );
+#  else
 	pthread_setname_np( pszName );
+#  endif
 # else
 #  pragma warning "ax_thread: Could not determine how to set current thread's name"
 # endif
